@@ -8,12 +8,22 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main>
-  <header>
-    <a class="brand" href="../">AYDIDIT</a>
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/assets/logo.png" alt="AYDIDIT"><span>AYDIDIT</span></a>
+    <nav><a href="/support/">Support</a></nav>
+    <a href="https://apps.apple.com/app/id6813860202" class="btn">Download</a>
+  </div>
+</header>
+<main class="doc">
+  <header class="doc-head">
     <h1>Privacy Policy</h1>
     <p class="meta">Effective date: September 24, 2026</p>
   </header>
@@ -101,7 +111,7 @@
 
   <h2>6. Your rights and choices</h2>
   <ul>
-    <li><strong>Delete your account</strong>: in the App, go to <strong>Profile → Delete account</strong>. This permanently deletes your account and all associated data. Deleting the App from your phone does not delete your account.</li>
+    <li><strong>Delete your account</strong>: in the App, go to <strong>Profile → Edit profile → Delete account</strong>. This permanently deletes your account and all associated data. Deleting the App from your phone does not delete your account.</li>
     <li><strong>Edit or delete content</strong> directly in the App at any time.</li>
     <li><strong>Turn off analytics</strong> in Profile → Settings.</li>
     <li><strong>Cancel your subscription</strong> in your Apple ID settings. Deleting your account does not cancel an active App Store subscription.</li>
@@ -124,11 +134,16 @@
   <p>Novera Technologies LLC, Wyoming, United States<br>
   Email: <a href="mailto:support@aydidit.app">support@aydidit.app</a></p>
 
-  <footer>
-    <a href="../terms/">Terms of Service</a>
-    <a href="../privacy/">Privacy Policy</a>
-    <p>© 2026 Novera Technologies LLC</p>
-  </footer>
 </main>
+<footer class="mini-footer">
+  <div class="wrap">
+    <a href="/">Home</a>
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy Policy</a>
+    <a href="/terms/">Terms of Service</a>
+    <a href="/legal/">Legal notice</a>
+    <span>© 2026 Novera Technologies LLC</span>
+  </div>
+</footer>
 </body>
 </html>

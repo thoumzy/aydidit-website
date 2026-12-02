@@ -32,7 +32,11 @@
   var series = TAPE.series[CL] || TAPE.series.fr;
   var minutes = TAPE.minutes[CL] || TAPE.minutes.fr;
   var img = BASE + '/lg/' + CL + '/' + TAPE.image + '_' + CL + '.webp';
-  var audio = BASE + '/audio/' + CL + '/' + TAPE.id + '.m4a';
+  // The 30 s extract (audio/<lang>/<tape>-preview.m4a). Until the extracts are uploaded, the full tape,
+  // stopped at 30 s (set FULL_FALLBACK to false once they are, so the full audio is never served here).
+  var FULL_FALLBACK = true;
+  var preview = BASE + '/audio/' + CL + '/' + TAPE.id + '-preview.m4a';
+  var full = BASE + '/audio/' + CL + '/' + TAPE.id + '.m4a';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -125,8 +129,12 @@
   var playing = false;
   var tick = null;
   player.preload = 'none';
-  player.src = audio;
-  player.addEventListener('error', function () { pv.classList.add('none'); });
+  player.src = preview;
+  player.addEventListener('error', function () {
+    if (FULL_FALLBACK && player.src !== full) { player.src = full; if (playing || wantPlay) start(); return; }
+    pv.classList.add('none');
+  });
+  var wantPlay = false;
   function setPlaying(on) {
     playing = on;
     $('pvIcon').innerHTML = on
@@ -145,10 +153,14 @@
     }
   }
   $('pvLabel').textContent = t.preview;
+  function start() {
+    player.play().then(function () { wantPlay = false; setPlaying(true); clearInterval(tick); tick = setInterval(show, 250); }).catch(function () {});
+  }
   $('pvBtn').addEventListener('click', function () {
     if (playing) { player.pause(); setPlaying(false); clearInterval(tick); return; }
     if ((player.currentTime || 0) >= PREVIEW_S) { player.currentTime = 0; $('pvLabel').textContent = t.preview; }
-    player.play().then(function () { setPlaying(true); clearInterval(tick); tick = setInterval(show, 250); }).catch(function () { pv.classList.add('none'); });
+    wantPlay = true;
+    start();
   });
   setPlaying(false);
 })();

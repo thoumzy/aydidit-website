@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["K4BVWH36PS.com.aydidit.app"],
+        "components": [
+          { "/": "/t/*", "comment": "Shared Learn tapes open in the app (the received bubble-wrap screen)" }
+        ]
+      }
+    ]
+  }
+}

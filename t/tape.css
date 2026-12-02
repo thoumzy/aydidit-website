@@ -5,7 +5,9 @@ body { overflow-x: hidden; }
 button { font-family: inherit; }
 a { color: inherit; }
 
-.stage { position: relative; width: 100%; max-width: 430px; min-height: 100vh; min-height: 100svh; margin: 0 auto; overflow: hidden; }
+/* Tall enough for everything once unwrapped (the page scrolls on short screens). */
+.stage { position: relative; width: 100%; max-width: 430px; min-height: max(100svh, 860px); margin: 0 auto; overflow: hidden; }
+.haptic { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
 .bg { position: fixed; inset: 0; background: radial-gradient(60% 40% at 50% 46%, #2A1A6E, #0C0916 72%); pointer-events: none; }
 .halo, .halo2 { position: absolute; left: 50%; top: 380px; border-radius: 50%; pointer-events: none; }
 .halo { width: 560px; height: 560px; margin: -280px 0 0 -280px; background: radial-gradient(closest-side, rgba(4,244,146,.28), rgba(4,244,146,.08) 55%, transparent); animation: halo 3.2s ease-in-out infinite; }

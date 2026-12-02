@@ -93,12 +93,26 @@
     }
   });
   var inner = $('pkgIn');
+  // A tick in the hand for each bubble: navigator.vibrate on Android; on iPhone (iOS 18+) Safari has no
+  // vibrate, but toggling a native switch plays the system haptic, so a hidden one is flipped on each pop.
+  var hapticLabel = null;
+  if (!navigator.vibrate) {
+    hapticLabel = document.createElement('label');
+    hapticLabel.className = 'haptic';
+    hapticLabel.setAttribute('aria-hidden', 'true');
+    hapticLabel.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+    document.body.appendChild(hapticLabel);
+  }
+  function tick(ms) {
+    if (navigator.vibrate) navigator.vibrate(ms);
+    else if (hapticLabel) hapticLabel.click();
+  }
   function pop(k) {
     if (popped[k] || count >= NEED) return;
     popped[k] = true;
     count++;
     document.querySelectorAll('.bubble[data-k="' + k + '"]').forEach(function (e) { e.classList.add('pop'); });
-    if (navigator.vibrate) navigator.vibrate(8);
+    tick(10);
     inner.classList.remove('shake');
     void inner.offsetWidth;
     inner.classList.add('shake');
@@ -120,14 +134,15 @@
     stage.classList.add('open');
     $('kicker').textContent = t.kickerOpen.toUpperCase();
     $('headline').textContent = t.titleOpen.replace('{n}', name);
-    if (navigator.vibrate) navigator.vibrate([20, 40, 30]);
+    tick([20, 40, 30]);
+    if (hapticLabel) setTimeout(function () { hapticLabel.click(); }, 90);
   }
 
   // 30 s preview from the tape's audio (French or English).
   var player = new Audio();
   var pv = $('preview');
   var playing = false;
-  var tick = null;
+  var timer = null;
   player.preload = 'none';
   player.src = preview;
   player.addEventListener('error', function () {
@@ -148,16 +163,16 @@
     if (s >= PREVIEW_S) {
       player.pause();
       setPlaying(false);
-      clearInterval(tick);
+      clearInterval(timer);
       $('pvLabel').textContent = t.previewEnd;
     }
   }
   $('pvLabel').textContent = t.preview;
   function start() {
-    player.play().then(function () { wantPlay = false; setPlaying(true); clearInterval(tick); tick = setInterval(show, 250); }).catch(function () {});
+    player.play().then(function () { wantPlay = false; setPlaying(true); clearInterval(timer); timer = setInterval(show, 250); }).catch(function () {});
   }
   $('pvBtn').addEventListener('click', function () {
-    if (playing) { player.pause(); setPlaying(false); clearInterval(tick); return; }
+    if (playing) { player.pause(); setPlaying(false); clearInterval(timer); return; }
     if ((player.currentTime || 0) >= PREVIEW_S) { player.currentTime = 0; $('pvLabel').textContent = t.preview; }
     wantPlay = true;
     start();

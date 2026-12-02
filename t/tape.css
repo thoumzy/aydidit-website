@@ -93,20 +93,21 @@ a { color: inherit; }
 
 /* Once unwrapped, everything fits on a phone screen with Safari's bars (~660 pt): smaller header, the tape
    moves up under it, the preview and the store box follow. */
-.open .kicker { top: 60px; font-size: 11px; }
-.open .headline { top: 80px; font-size: 22px; line-height: 27px; }
-.open .sub { top: 116px; font-size: 13px; line-height: 18px; }
+.open .kicker { top: 58px; font-size: 11px; }
+.open .headline { top: 77px; font-size: 22px; line-height: 27px; }
+.open .sub { top: 111px; font-size: 13px; line-height: 18px; }
 .pkg { transition: top .5s cubic-bezier(.25,1,.5,1); }
-.open .pkg { top: 162px; }
-.open .title { top: 372px; }
+.open .pkg { top: 146px; touch-action: auto; }
+.open .bubbles { pointer-events: none; }
+.open .title { top: 350px; }
 .open .title p { font-size: 20px; }
 .open .title small { margin-top: 4px; font-size: 12.5px; }
-.open .cta { top: 440px; padding-bottom: 20px; }
-.open .preview { margin-bottom: 14px; padding: 8px 12px 8px 8px; }
+.open .cta { top: 410px; padding-bottom: 20px; }
+.open .preview { margin-bottom: 12px; padding: 8px 12px 8px 8px; }
 .open .preview button { width: 40px; height: 40px; }
 .open .box { padding: 14px; }
 .open .box h2 { font-size: 15px; line-height: 20px; }
 .open .box p { font-size: 12.5px; line-height: 17px; }
 .open .stores { margin-top: 12px; }
-.open .has-app { margin-top: 14px; font-size: 12.5px; }
-.stage.open { min-height: max(100svh, 740px); }
+.open .has-app { margin-top: 12px; font-size: 12.5px; }
+.stage.open { min-height: max(100svh, 700px); }

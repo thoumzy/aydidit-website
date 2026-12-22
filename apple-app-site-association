@@ -4,7 +4,8 @@
       {
         "appIDs": ["K4BVWH36PS.com.aydidit.app"],
         "components": [
-          { "/": "/t/*", "comment": "Shared Learn tapes open in the app (the received bubble-wrap screen)" }
+          { "/": "/t/*", "comment": "Shared Learn tapes open in the app (the received bubble-wrap screen)" },
+          { "/": "/invitation/*", "comment": "A friend's invitation to their circle opens the code sheet in the app" }
         ]
       }
     ]

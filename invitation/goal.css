@@ -29,3 +29,16 @@
 .gfoot span { display: block; margin-top: 2px; white-space: nowrap; font: 800 21px/26px Inter, sans-serif; letter-spacing: -.4px; color: #F4F1FA; }
 .glogo { position: absolute; left: 297.5px; top: 19px; width: 26px; height: 26px; border-radius: 7px; }
 .gseal { position: absolute; left: 176px; top: 186px; width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(135deg, #F2F6FF, #AFC6EE 45%, #EAF1FF 70%, #9DB5E0); border: 2px solid rgba(255,255,255,.85); box-shadow: 0 6px 14px rgba(0,0,0,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: 800 10px/12.5px Inter, sans-serif; letter-spacing: 1.4px; white-space: nowrap; }
+
+/* A habit (board IH3) */
+.habit .gbg { background: radial-gradient(75% 36% at 72% 0, rgba(70,38,190,.55), rgba(17,11,38,0)), linear-gradient(180deg, #110B26, #0C0916 412px); }
+.habit h1 { margin-top: 18px; font: 800 26px/31px Inter, sans-serif; letter-spacing: -.5px; }
+.habit h1 small { display: block; font: 700 17px/23px Inter, sans-serif; letter-spacing: 0; }
+.orbit { position: relative; width: 350px; height: 236px; margin: 4px auto 0; background: radial-gradient(50% 50% at 50% 50%, rgba(91,69,236,.42), rgba(20,16,30,0)); }
+.ocircle { position: absolute; left: 73px; top: 16px; width: 204px; height: 204px; border-radius: 50%; border: 1.5px solid rgba(185,166,255,.3); }
+.omid { position: absolute; left: 123px; top: 66px; width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(circle, #171226, #7A44F2 80%); display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; }
+.opl { position: absolute; left: 52px; top: 34px; width: 70px; height: 70px; }
+.oyou { position: absolute; left: 228px; top: 132px; width: 70px; height: 70px; border-radius: 50%; border: 2px dashed rgba(185,166,255,.75); background: #1A1430; display: flex; align-items: center; justify-content: center; font: 800 15px Inter, sans-serif; color: #C9BBFF; }
+.hname { margin: 4px 24px 0; text-align: center; font: 800 20px/26px Inter, sans-serif; overflow-wrap: anywhere; }
+.hdays { margin: 7px 20px 22px; text-align: center; }
+.hdays span { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px; border-radius: 14px; background: rgba(155,123,255,.16); font: 600 12.5px Inter, sans-serif; color: #D6CCFF; }

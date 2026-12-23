@@ -1,6 +1,8 @@
 // An invitation that carries a goal (board « CH1 · Le lien ouvre cette page web », 2026-12-23): the goal's duo card, the
 // stores and the code. Called by invite.js when the code is a goal's (Edge Function duo-invite). Colours and shapes are the app's (features/goals/create/card.tsx).
 //   goal = { from, name, category, date: 'YYYY-MM-DD' | null, photo: url | null }
+// A habit's code (« Habitude à deux », board IH3, 2026-12-23): the habit on its orbit instead of the card.
+//   goal = { kind: 'habit', from, name, emoji, days: [1..7] }
 window.AydiditGoal = function (CODE, goal) {
   var APP_STORE = 'https://apps.apple.com/app/id6813860202';
   // Not on Google Play yet: the badge leads to the site until then (same switch as invite.js).
@@ -14,6 +16,7 @@ window.AydiditGoal = function (CODE, goal) {
     "pt":{"title":"{n} te propõe este objetivo","anon":"Um objetivo para fazer a dois","sub":"Para fazer a dois, mesmo à distância.","st1":"Baixe o AYDIDIT","st2":"Cole este código no app","copy":"Copiar o código","copied":"Código copiado","note":"No app, depois de se cadastrar, toque em « Colar o código ».","has":"Já tem o app?","open":"Abrir o convite","as":"Baixar na App Store","gp":"Disponível no Google Play","due":"PRAZO","cat":"CATEGORIA","tabA":"META","tabB":"A DOIS","seal":"A DOIS","doc":"Um objetivo para fazer a dois","cats":{"sport":"Esporte","career":"Carreira","health":"Saúde","personal":"Pessoal","learn":"Aprender","finance":"Finanças"}},
     "de":{"title":"{n} schlägt dir dieses Ziel vor","anon":"Ein Ziel zu zweit","sub":"Zu zweit, auch auf Distanz.","st1":"Lade AYDIDIT herunter","st2":"Füge diesen Code in der App ein","copy":"Code kopieren","copied":"Code kopiert","note":"Tippe in der App nach der Anmeldung auf « Code einfügen ».","has":"Du hast die App schon?","open":"Einladung öffnen","as":"Laden im App Store","gp":"Jetzt bei Google Play","due":"FRIST","cat":"KATEGORIE","tabA":"ZIEL","tabB":"ZU ZWEIT","seal":"ZU ZWEIT","doc":"Ein Ziel zu zweit","cats":{"sport":"Sport","career":"Karriere","health":"Gesundheit","personal":"Privat","learn":"Lernen","finance":"Finanzen"}},
     "it":{"title":"{n} ti propone questo obiettivo","anon":"Un obiettivo da fare in due","sub":"Da fare in due, anche a distanza.","st1":"Scarica AYDIDIT","st2":"Incolla questo codice nell’app","copy":"Copia il codice","copied":"Codice copiato","note":"Nell’app, dopo l’iscrizione, tocca « Incolla il codice ».","has":"Hai già l’app?","open":"Apri l’invito","as":"Scarica su App Store","gp":"Disponibile su Google Play","due":"SCADENZA","cat":"CATEGORIA","tabA":"META","tabB":"IN DUE","seal":"IN DUE","doc":"Un obiettivo da fare in due","cats":{"sport":"Sport","career":"Carriera","health":"Salute","personal":"Personale","learn":"Imparare","finance":"Finanze"}}};
+  var HABIT = {"fr": {"sub": "te propose une habitude", "doc": "Une habitude à faire à deux", "all": "Tous les jours", "week": "En semaine", "end": "Week-end", "you": "Toi"}, "en": {"sub": "proposes a habit", "doc": "A habit to do together", "all": "Every day", "week": "Weekdays", "end": "Weekend", "you": "You"}, "es": {"sub": "te propone un hábito", "doc": "Un hábito para hacer a dos", "all": "Todos los días", "week": "Entre semana", "end": "Fin de semana", "you": "Tú"}, "pt": {"sub": "te propõe um hábito", "doc": "Um hábito para fazer a dois", "all": "Todos os dias", "week": "Dias úteis", "end": "Fim de semana", "you": "Você"}, "de": {"sub": "schlägt dir eine Gewohnheit vor", "doc": "Eine Gewohnheit für euch beide", "all": "Jeden Tag", "week": "Unter der Woche", "end": "Wochenende", "you": "Du"}, "it": {"sub": "ti propone un’abitudine", "doc": "Un’abitudine da fare in due", "all": "Tutti i giorni", "week": "In settimana", "end": "Weekend", "you": "Tu"}};
   var TAB = 'M279 0 H318 A24 24 0 0 1 342 24 V462 A24 24 0 0 1 318 486 H301 V226 C301 196.5 279 196.5 279 167 V0 Z';
   var SPECKS = '<circle cx="330.8" cy="27.5" r="0.5" fill="#fff" opacity="0.53"/><circle cx="288.9" cy="15.5" r="0.5" fill="#fff" opacity="0.61"/><circle cx="337.4" cy="48.7" r="0.8" fill="#fff" opacity="0.4"/><circle cx="295.0" cy="68.2" r="0.8" fill="#fff" opacity="0.35"/><circle cx="294.9" cy="46.9" r="0.6" fill="#fff" opacity="0.46"/><circle cx="317.8" cy="50.7" r="0.5" fill="#fff" opacity="0.51"/><circle cx="327.8" cy="19.2" r="0.6" fill="#fff" opacity="0.45"/><circle cx="300.1" cy="4.7" r="0.8" fill="#fff" opacity="0.46"/><circle cx="294.4" cy="157.8" r="0.6" fill="#fff" opacity="0.37"/><circle cx="308.3" cy="32.8" r="0.6" fill="#fff" opacity="0.3"/><circle cx="314.7" cy="59.0" r="0.6" fill="#fff" opacity="0.68"/><circle cx="307.7" cy="10.9" r="0.5" fill="#fff" opacity="0.41"/><circle cx="309.0" cy="89.5" r="0.5" fill="#fff" opacity="0.48"/><circle cx="296.3" cy="142.5" r="0.6" fill="#fff" opacity="0.33"/><circle cx="287.3" cy="9.3" r="0.8" fill="#fff" opacity="0.55"/><circle cx="337.9" cy="156.0" r="0.5" fill="#fff" opacity="0.66"/><circle cx="302.3" cy="147.4" r="0.8" fill="#fff" opacity="0.32"/><circle cx="311.8" cy="97.1" r="0.8" fill="#fff" opacity="0.68"/><circle cx="291.7" cy="35.1" r="0.5" fill="#fff" opacity="0.67"/><circle cx="321.0" cy="104.8" r="0.5" fill="#fff" opacity="0.57"/><circle cx="334.4" cy="83.5" r="0.6" fill="#fff" opacity="0.42"/><circle cx="290.7" cy="5.1" r="0.8" fill="#fff" opacity="0.59"/><circle cx="337.5" cy="63.8" r="0.6" fill="#fff" opacity="0.54"/><circle cx="335.6" cy="62.1" r="0.8" fill="#fff" opacity="0.3"/><circle cx="323.0" cy="0.1" r="0.8" fill="#fff" opacity="0.5"/><circle cx="303.2" cy="2.8" r="0.5" fill="#fff" opacity="0.49"/>';
   var nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
@@ -28,7 +31,8 @@ window.AydiditGoal = function (CODE, goal) {
   var when = d ? new Intl.DateTimeFormat(L, { month: 'short', year: 'numeric' }).format(new Date(+d[1], +d[2] - 1, 15)) : '';
   when = when.charAt(0).toUpperCase() + when.slice(1);
   document.documentElement.lang = L;
-  document.title = t.doc;
+  var habit = goal.kind === 'habit' ? HABIT[L] : null;
+  document.title = habit ? habit.doc : t.doc;
 
   var img = function (c) { return photo ? '<img class="' + c + '" src="' + esc(photo) + '" alt="">' : ''; };
   // « semi-marathon » stays on one line
@@ -54,11 +58,22 @@ window.AydiditGoal = function (CODE, goal) {
       '<div class="gseal" style="color:' + ink + '"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="' + ink + '" stroke-width="2.4"><circle cx="11" cy="10" r="8"/><circle cx="23" cy="10" r="8"/></svg>' + t.seal + '</div>' +
     '</div></div>';
 
+  // the habit: its emoji, the friend's planet and a place for the visitor on the orbit, its name, its days
+  var orbit = function () {
+    var ds = (goal.days || []).slice().sort(), k = ds.join('');
+    var label = k === '1234567' ? habit.all : k === '12345' ? habit.week : k === '67' ? habit.end
+      : ds.map(function (x) { return new Intl.DateTimeFormat(L, { weekday: 'short' }).format(new Date(2024, 0, x)).replace('.', ''); }).join(' · '); // (1 January 2024: a Monday)
+    return '<div class="orbit"><div class="ocircle"></div><div class="omid">' + esc(goal.emoji) + '</div><img class="opl" src="/invitation/planet.webp" alt=""><div class="oyou">' + habit.you + '</div></div>' +
+      '<p class="hname">' + esc(goal.name) + '</p><p class="hdays"><span>' +
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9BBFF" stroke-width="2" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>' + esc(label) + '</span></p>';
+  };
+
   var main = document.querySelector('main');
-  main.className = 'stage goal';
+  main.className = habit ? 'stage goal habit' : 'stage goal';
   main.innerHTML =
     '<div class="gbg"></div><div class="in"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt=""><span>AYDIDIT</span></a>' +
-    '<h1>' + esc(from ? t.title.replace('{n}', from) : t.anon) + '</h1><p class="sub">' + t.sub + '</p>' + card +
+    (habit ? '<h1>' + esc(from || habit.doc) + (from ? '<small>' + habit.sub + '</small>' : '') + '</h1>' + orbit()
+      : '<h1>' + esc(from ? t.title.replace('{n}', from) : t.anon) + '</h1><p class="sub">' + t.sub + '</p>' + card) +
     '<section class="card"><div class="step"><i>1</i><span>' + t.st1 + '</span></div><div class="stores">' +
       '<a href="' + APP_STORE + '"><img src="/t/badges/appstore-' + L + '.svg" alt="' + esc(t.as) + '"></a><a href="' + PLAY + '"><img src="/t/badges/googleplay-' + L + '.png" alt="' + esc(t.gp) + '"></a></div></section>' +
     '<section class="card"><div class="step"><i>2</i><span>' + t.st2 + '</span></div><div class="boxes">' + CODE.split('').map(function (c) { return '<div>' + esc(c) + '</div>'; }).join('') + '</div>' +
@@ -67,6 +82,7 @@ window.AydiditGoal = function (CODE, goal) {
 
   // long texts shrink to their place: the goal's name (4 lines at most), the first name in the tab, the seal's words
   var fit = function () {
+    if (habit) return;
     var n = document.getElementById('gname'), s = 31;
     n.style.fontSize = s + 'px';
     while (s > 15 && (n.offsetHeight > 128 || n.scrollWidth > 239)) { s -= 1; n.style.fontSize = s + 'px'; }

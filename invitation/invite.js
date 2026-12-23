@@ -1,8 +1,8 @@
-// A friend's invitation (aydidit.app/invitation/<code>?de=<name>), drawn by /404.html (GitHub Pages has no
-// per-code page). The app opens these links itself when installed (apple-app-site-association); this page is
+// A friend's invitation (aydidit.app/invitation/<circle|goal|habit>/<language>/?c=<code>&de=<name>: real pages, made by
+// build.py, so that messages show their preview). Older links, /invitation/<code>, are drawn by /404.html. The app opens these links itself when installed (apple-app-site-association); this page is
 // for those who don't have it yet. Board « Partager ses résultats avec un ami », validated 2026-12-22.
 (function () {
-  var m = location.pathname.match(/^\/invitation\/([A-Za-z0-9]{6})\/?$/);
+  var m = location.pathname.match(/^\/invitation\/(?!circle)([A-Za-z0-9]{6})\/?$/) || (/^\/invitation\/(circle|goal|habit)\//.test(location.pathname) && location.search.match(/[?&]c=([A-Za-z0-9]{6})(?:&|$)/));
   if (!m) { location.replace('/'); return; }
   var CODE = m[1].toUpperCase();
 

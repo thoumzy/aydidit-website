@@ -5,6 +5,27 @@
   var m = location.pathname.match(/^\/invitation\/([A-Za-z0-9]{6})\/?$/);
   if (!m) { location.replace('/'); return; }
   var CODE = m[1].toUpperCase();
+
+  // A goal's own code (« Objectif à deux », 2026-12-23): the page shows that goal (goal.js). Any other code, a code no
+  // longer valid, or no answer in time: the circle's invitation below, as always.
+  var stage = document.querySelector('main');
+  var drawn = false;
+  var circle = function () { if (drawn) return; drawn = true; stage.style.visibility = ''; drawCircle(); };
+  stage.style.visibility = 'hidden';
+  setTimeout(circle, 4000);
+  fetch('https://anisbrvaxqrhxsgzfyul.supabase.co/functions/v1/duo-invite?code=' + CODE)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (goal) {
+      if (!goal || !goal.name) { circle(); return; }
+      var js = document.createElement('script');
+      js.src = '/invitation/goal.js';
+      js.onload = function () { if (drawn) return; drawn = true; window.AydiditGoal(CODE, goal); stage.style.visibility = ''; };
+      js.onerror = circle;
+      document.body.appendChild(js);
+    })
+    .catch(circle);
+
+  function drawCircle() {
   var APP_STORE = 'https://apps.apple.com/app/id6813860202';
   // Not on Google Play yet: the badge leads to the site until then (see memory « invitation-store-links »).
   var PLAY_LIVE = false;
@@ -89,4 +110,5 @@
     }
     requestAnimationFrame(frame);
   })();
+  }
 })();

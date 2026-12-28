@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TITLES = {
     'habit': {'fr': 'Une habitude à faire à deux', 'en': 'A habit to do together', 'es': 'Un hábito para hacer a dos', 'pt': 'Um hábito para fazer a dois', 'de': 'Eine Gewohnheit für euch beide', 'it': 'Un’abitudine da fare in due'},
     'goal': {'fr': 'Un objectif à faire à deux', 'en': 'A goal to do together', 'es': 'Un objetivo para hacer a dos', 'pt': 'Um objetivo para fazer a dois', 'de': 'Ein Ziel zu zweit', 'it': 'Un obiettivo da fare in due'},
-    'circle': {'fr': 'Une invitation pour toi', 'en': 'An invitation for you', 'es': 'Una invitación para ti', 'pt': 'Um convite para você', 'de': 'Eine Einladung für dich', 'it': 'Un invito per te'},
+    'circle': {'fr': 'Un défi pour toi', 'en': 'A challenge for you', 'es': 'Un reto para ti', 'pt': 'Um desafio para você', 'de': 'Eine Challenge für dich', 'it': 'Una sfida per te'},
 }
 SIZE = {'habit': (1128, 1008), 'goal': (1128, 1200)}
 page = (ROOT / '404.html').read_text()
